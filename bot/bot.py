@@ -42,7 +42,14 @@ if not BOT_TOKEN:
 if not WEBHOOK_URL:
     raise RuntimeError("WEBHOOK_URL or RENDER_EXTERNAL_HOSTNAME is required")
 
-bot = Bot(token=BOT_TOKEN)
+from aiogram.client.default import DefaultBotProperties
+from aiogram.enums import ParseMode
+
+bot = Bot(
+    token=BOT_TOKEN,
+    default=DefaultBotProperties(parse_mode=ParseMode.HTML)
+)
+
 dp = Dispatcher(storage=MemoryStorage())
 
 # In-memory storage, isolated by Telegram user ID.

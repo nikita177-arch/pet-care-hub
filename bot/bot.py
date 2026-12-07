@@ -198,6 +198,18 @@ class ReminderForm(StatesGroup):
     time = State()
     note = State()
 
+
+@dp.message()
+async def debug_message(message: Message):
+    log.info(
+        "DEBUG: received message text=%r user_id=%s",
+        message.text,
+        message.from_user.id if message.from_user else None
+    )
+    await message.answer(
+        f"Получено сообщение: {message.text!r}"
+    )
+    
 # ---------- Common handlers ----------
 @dp.message(CommandStart())
 async def start(message: Message, state: FSMContext):
